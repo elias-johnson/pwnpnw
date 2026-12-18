@@ -1,5 +1,102 @@
-   ^
-  <|>
- <<|>>
-<<<|>>>
-   |
+:root {
+  --bg: #14161b;
+  --green: #8ccf63;
+  --yellow: #e6c15a;
+  --blue: #78aaff;
+  --cyan: #62d0d2;
+  --text: #d9dad3;
+
+  --background: var(--bg);
+  --color: var(--text);
+  --size: 1.4;
+  --glow: 1;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* jquery.terminal colors text with var(--color) */
+.prompt-user {
+  --color: var(--green);
+}
+
+.prompt-path {
+  --color: var(--blue);
+}
+
+.full-screen-terminal .terminal-scroller {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* jquery.terminal sets an inline width: 100% on .cmd and defines --char-width */
+.full-screen-terminal .cmd {
+  width: calc(var(--line-chars) * var(--char-width) * 1px) !important;
+}
+
+.full-screen-terminal .terminal-wrapper {
+  position: relative;
+  transition: transform var(--slide-duration) ease-out;
+}
+
+.slide-up .terminal-wrapper {
+  transform: translateY(-18vh);
+}
+
+.logo {
+  --gutter: 16px;
+  --logo-square: min(19px, (100vw - 2 * var(--gutter)) / var(--logo-span));
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: calc(3 * var(--logo-square));
+}
+
+.logo svg {
+  display: block;
+  overflow: visible;
+  shape-rendering: crispEdges;
+}
+
+.logo .word-0,
+.logo-cursor {
+  fill: var(--text);
+}
+
+.logo .word-1 {
+  fill: var(--green);
+}
+
+.logo-cursor {
+  animation: logo-blink 1s step-end infinite;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 4.5ch;
+  margin-top: calc(3 * var(--logo-square));
+  font-size: 1em;
+}
+
+.links a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+/* underline as a border per character: text-decoration can skip the space-only span while it types in */
+.links span {
+  visibility: hidden;
+  border-bottom: 2px solid;
+  padding-bottom: 0.1em;
+}
+
+@keyframes logo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
