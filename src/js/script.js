@@ -16,7 +16,12 @@ const SPACE_WIDTH = 3;
 const CURSOR_WIDTH = 3;
 const GAP = 1;
 const TERMINAL_CURSOR_CHARS = 1;
-const SLIDE_MS = 500;
+const seen = sessionStorage.getItem("introPlayed");
+sessionStorage.setItem("introPlayed", "1");
+
+// Skip delay if the animation has already played
+const wait = (ms) => (seen ? undefined : term.delay(ms));
+const SLIDE_MS = seen ? 0 : 500;
 
 const slots = [];
 let x = 0;
@@ -65,7 +70,7 @@ const typeLogo = async () => {
   };
   for (const [i, slot] of slots.entries()) {
     moveCursor(slot);
-    await term.delay(150);
+    await wait(150);
     letters[i].removeAttribute("visibility");
   }
   moveCursor(cursorRest);
@@ -81,22 +86,22 @@ const typeLinks = async (logo) => {
   ).join("");
   logo.append(nav);
 
-  await term.delay(350);
+  await wait(350);
   for (const ch of nav.querySelectorAll("span")) {
     ch.style.visibility = "visible";
-    await term.delay(50);
+    await wait(50);
   }
 };
 
 const animate = () => {
   term.animation(async function () {
     term.set_prompt(PROMPT);
-    await term.delay(1000);
-    await term.typing("insert", 125, MESSAGE);
-    await term.delay(600);
+    await wait(1000);
+    seen ? term.insert(MESSAGE) : await term.typing("insert", 125, MESSAGE);
+    await wait(600);
     document.body.classList.add("slide-up");
     term.freeze(true);
-    await term.delay(SLIDE_MS);
+    await wait(SLIDE_MS);
     await typeLinks(await typeLogo());
   });
 };
