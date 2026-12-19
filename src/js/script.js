@@ -37,7 +37,7 @@ document.body.style.setProperty(
 );
 document.body.style.setProperty("--slide-duration", `${SLIDE_MS}ms`);
 
-// Create SVGs for Glypths
+// Create SVGs for Glyphs
 const glyphPath = ({ ch, x }) =>
   (GLYPHS[ch] || [])
     .flatMap((row, y) =>
