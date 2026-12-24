@@ -3,7 +3,9 @@ const MESSAGE = "whoarewe";
 const LOGO = "PWN PNW";
 const LINKS = [
   { text: "about us", href: "/about" },
+  { text: "blog", href: "/blog" },
   { text: "members", href: "/members" },
+  { text: "projects", href: "/projects" },
 ];
 
 const GLYPHS = {
@@ -89,7 +91,7 @@ const typeLinks = async (logo) => {
   await wait(350);
   for (const ch of nav.querySelectorAll("span")) {
     ch.style.visibility = "visible";
-    await wait(50);
+    await wait(25);
   }
 };
 
