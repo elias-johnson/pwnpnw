@@ -18,12 +18,14 @@ body {
 ul {
   display: flex;
   justify-content: right;
+  list-style-type: none;
 }
 
 ul a {
   margin: 20px;
   color: antiquewhite;
   font-size: 1.15em;
+  font-family: monospace;
   text-decoration: none;
   border-bottom: 2px solid;
   padding-bottom: 0.1em;
